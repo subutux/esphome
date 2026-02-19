@@ -98,7 +98,9 @@ void CheckMKComponent::close_() {
 }
 
 void CheckMKComponent::render_() {
-  this->rendered_output_ = "<<<labels>>>\n";
+  this->rendered_output_ = "<<<check_mk_agent>>>\n";
+  this->rendered_output_.append("AgentOS: ESPHome\n")
+  this->rendered_output_.append("<<<labels>>>\n");
   this->rendered_output_.append(str_sprintf("{\"esphome/device\":\"%s\"}\n", esphome::App.get_name().c_str()));
   this->rendered_output_.append("<<<esphome:sep(124)>>>\n");
   for (sensors_t s : this->sensors_) {
